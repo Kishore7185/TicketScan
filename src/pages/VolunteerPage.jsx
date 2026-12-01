@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { AlertTriangle, ArrowDownLeft, ArrowUpRight, CheckCircle2, ClipboardList, LoaderCircle, Route, Search, ShieldCheck, UserRound } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, CheckCircle2, ClipboardList, LoaderCircle, Route, Search, ShieldCheck, UserRound } from 'lucide-react'
 import QrScanner from '../components/QrScanner'
 import OnlineIndicator from '../components/OnlineIndicator'
 import { useAuth } from '../context/AuthContext'
@@ -35,7 +35,7 @@ export default function VolunteerPage() {
     setMessage('Verifying token...')
     try {
       const found = await verifyScanToken(decodedText)
-      
+
       setPendingTeam(found)
       setIsConfirmed(false)
       setMessage(`Team ${found.team_id} found. Please confirm.`)
@@ -67,7 +67,7 @@ export default function VolunteerPage() {
 
   const onOut = async () => {
     if (!team) return
-    
+
     // State machine check
     if (team.active_out) {
       setMessage(`Error: Team ${team.team_id} is already out. They must scan in before going out again.`)
@@ -83,10 +83,10 @@ export default function VolunteerPage() {
     else if (team.members_count === 3) maxAllowed = 1
     else if (team.members_count === 2) maxAllowed = 1
     else if (team.members_count < 2) maxAllowed = 0
-    
+
     const raw = window.prompt(`Team of ${team.members_count}. Allowed max ${maxAllowed} members to leave. How many are going out?`, '1')
     if (raw === null) return // Cancelled
-    
+
     const membersOut = Number(raw)
     if (Number.isNaN(membersOut) || membersOut < 1) {
       setMessage('Invalid number of members')
@@ -173,7 +173,7 @@ export default function VolunteerPage() {
       <div className="login-bg-orb login-bg-orb-1" />
       <div className="login-bg-orb login-bg-orb-2" />
       <div className="login-bg-grid" />
-      
+
       <main className="layout volunteer-workspace" style={{ maxWidth: '600px', width: '100%', margin: '0 auto', position: 'relative', zIndex: 1, padding: '20px' }}>
         <header style={{ marginBottom: '32px', textAlign: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '16px' }}>
@@ -189,14 +189,14 @@ export default function VolunteerPage() {
 
         {/* Mode Switcher */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '24px', background: 'rgba(0,0,0,0.3)', padding: '6px', borderRadius: '18px', border: '1px solid rgba(255,255,255,0.05)' }}>
-          <button 
+          <button
             className={`login-tab ${mode === 'attendance' ? 'active' : ''}`}
             onClick={() => { setMode('attendance'); setTeamDetailsVisible(false); }}
             style={{ padding: '12px', borderRadius: '14px', fontSize: '0.9rem', transition: '0.3s' }}
           >
             <span className="icon-label"><ClipboardList size={16} /> Attendance</span>
           </button>
-          <button 
+          <button
             className={`login-tab ${mode === 'movement' ? 'active' : ''}`}
             onClick={() => { setMode('movement'); setTeamDetailsVisible(false); }}
             style={{ padding: '12px', borderRadius: '14px', fontSize: '0.9rem', transition: '0.3s' }}
@@ -213,7 +213,7 @@ export default function VolunteerPage() {
             </div>
           </div>
 
-          <div className="status-bar" style={{ 
+          <div className="status-bar" style={{
             background: statusTone === 'error' ? 'rgba(239, 68, 68, 0.1)' : statusTone === 'warn' ? 'rgba(245, 158, 11, 0.12)' : 'rgba(99, 102, 241, 0.1)',
             color: statusTone === 'error' ? '#f87171' : statusTone === 'warn' ? '#fbbf24' : '#818cf8',
             padding: '16px',
@@ -235,14 +235,15 @@ export default function VolunteerPage() {
                     <h3 style={{ color: '#fff', fontSize: '1.3rem', margin: '0 0 4px 0', fontWeight: 700 }}>{team.team_name}</h3>
                     <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem', margin: 0, fontFamily: 'monospace' }}>ID: {team.team_id} | ROOM: {team.room_number}</p>
                   </div>
-                  <div style={{ 
-                    background: team.is_present ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)', 
-                    color: team.is_present ? '#34d399' : '#fbbf24', 
-                    padding: '6px 14px', 
-                    borderRadius: '10px', 
-                    fontSize: '0.75rem', 
+                  <div style={{
+                    background: team.is_present ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+                    color: team.is_present ? '#34d399' : '#fbbf24',
+                    padding: '6px 14px',
+                    borderRadius: '10px',
+                    fontSize: '0.75rem',
                     fontWeight: 800,
                     border: `1px solid ${team.is_present ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.3)'}`
+
                   }}>
                     {team.is_present ? 'PRESENT' : 'ARRIVAL PENDING'}
                   </div>
@@ -250,11 +251,11 @@ export default function VolunteerPage() {
 
                 <div style={{ width: '100%', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '20px' }}>
                   {mode === 'attendance' ? (
-                    <button 
-                      className="login-submit" 
-                      onClick={onAttendance} 
+                    <button
+                      className="login-submit"
+                      onClick={onAttendance}
                       disabled={processing || team.is_present}
-                      style={{ 
+                      style={{
                         background: team.is_present ? 'rgba(255,255,255,0.05)' : 'linear-gradient(135deg, #10b981, #059669)',
                         color: team.is_present ? 'rgba(255,255,255,0.3)' : '#fff',
                         boxShadow: team.is_present ? 'none' : '0 8px 16px rgba(16, 185, 129, 0.2)'
@@ -264,22 +265,22 @@ export default function VolunteerPage() {
                     </button>
                   ) : (
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '14px', width: '100%' }}>
-                      <button 
-                        className="login-submit" 
-                        onClick={onOut} 
+                      <button
+                        className="login-submit"
+                        onClick={onOut}
                         disabled={team.active_out || !team.is_present}
-                        style={{ 
+                        style={{
                           background: (team.active_out || !team.is_present) ? 'rgba(255,255,255,0.05)' : 'linear-gradient(135deg, #f43f5e, #e11d48)',
                           boxShadow: (team.active_out || !team.is_present) ? 'none' : '0 8px 16px rgba(244, 63, 94, 0.2)'
                         }}
                       >
                         <span className="icon-label" style={{ justifyContent: 'center' }}><ArrowUpRight size={16} /> Mark Out</span>
                       </button>
-                      <button 
-                        className="login-submit" 
-                        onClick={onIn} 
+                      <button
+                        className="login-submit"
+                        onClick={onIn}
                         disabled={!team.active_out}
-                        style={{ 
+                        style={{
                           background: !team.active_out ? 'rgba(255,255,255,0.05)' : 'linear-gradient(135deg, #3b82f6, #2563eb)',
                           boxShadow: !team.active_out ? 'none' : '0 8px 16px rgba(59, 130, 246, 0.2)'
                         }}
@@ -302,10 +303,10 @@ export default function VolunteerPage() {
             <form onSubmit={onSearch} className="login-field">
               <label style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', marginBottom: '12px' }}>Manual Search (Last Resort)</label>
               <div className="login-input-wrap" style={{ background: 'rgba(0,0,0,0.2)' }}>
-                <input 
-                  type="text" 
-                  value={search} 
-                  onChange={(e) => setSearch(e.target.value)} 
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
                   placeholder="Type Team Name or ID..."
                   className="login-input"
                   style={{ border: 'none' }}
@@ -319,20 +320,20 @@ export default function VolunteerPage() {
             {filteredResults.length > 0 && (
               <div style={{ marginTop: '16px', background: 'rgba(0,0,0,0.3)', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.1)', overflow: 'hidden', animation: 'fadeIn 0.3s ease-out' }}>
                 {filteredResults.map((t) => (
-                  <div 
-                    key={t.team_id} 
+                  <div
+                    key={t.team_id}
                     onClick={() => {
-                       // Load into scanner confirmation flow
-                       setPendingTeam(t);
-                       setIsConfirmed(false);
-                       setSearch('');
+                      // Load into scanner confirmation flow
+                      setPendingTeam(t);
+                      setIsConfirmed(false);
+                      setSearch('');
                     }}
-                    style={{ 
-                      padding: '16px', 
-                      borderBottom: '1px solid rgba(255,255,255,0.05)', 
-                      cursor: 'pointer', 
-                      display: 'flex', 
-                      justifyContent: 'space-between', 
+                    style={{
+                      padding: '16px',
+                      borderBottom: '1px solid rgba(255,255,255,0.05)',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      justifyContent: 'space-between',
                       alignItems: 'center',
                       transition: 'background 0.2s'
                     }}
@@ -380,10 +381,10 @@ export default function VolunteerPage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginTop: '32px' }}>
                 <button onClick={() => setPendingTeam(null)} className="login-tab" style={{ background: 'rgba(255,255,255,0.05)', color: '#fff' }}>Cancel</button>
-                <button 
-                  disabled={!isConfirmed} 
-                  onClick={confirmTeamLoad} 
-                  className="login-submit" 
+                <button
+                  disabled={!isConfirmed}
+                  onClick={confirmTeamLoad}
+                  className="login-submit"
                   style={{ opacity: isConfirmed ? 1 : 0.5, background: isConfirmed ? 'linear-gradient(135deg, #818cf8, #6366f1)' : 'rgba(59,130,246,0.1)' }}
                 >
                   <span className="icon-label" style={{ justifyContent: 'center' }}><CheckCircle2 size={16} /> Confirm and Load</span>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { getTeams } from '../services/teamService'
 import OnlineIndicator from '../components/OnlineIndicator'
 import { useAuth } from '../context/AuthContext'
@@ -23,7 +23,7 @@ export default function TeamPage() {
       } else {
         setError('Team not found. Please check your Team ID.')
       }
-    } catch (err) {
+    } catch {
       setError('Error fetching data')
     } finally {
       setLoading(false)
@@ -38,7 +38,7 @@ export default function TeamPage() {
 
       <main className="login-container" style={{ gridTemplateColumns: '1fr', maxWidth: '600px' }}>
         <section className="login-auth-panel" style={{ borderRight: 'none' }}>
-           <header className="login-form-header" style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <header className="login-form-header" style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
               <h2 style={{ fontSize: '1.8rem' }}>Team Portal</h2>
               <p>Check your hackathon status and scores</p>

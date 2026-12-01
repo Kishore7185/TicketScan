@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Html5Qrcode } from 'html5-qrcode'
 
 export default function QrScanner({ onDecoded }) {
-  const containerId = useRef(`qr-${Math.random().toString(36).slice(2)}`)
+  const [containerId] = useState(() => `qr-${globalThis.crypto?.randomUUID?.() || Date.now()}`)
   const scannerRef = useRef(null)
   const lastHapticAtRef = useRef(0)
 
@@ -13,7 +13,7 @@ export default function QrScanner({ onDecoded }) {
     let mounted = true
 
     async function start() {
-      scannerRef.current = new Html5Qrcode(containerId.current)
+      scannerRef.current = new Html5Qrcode(containerId)
 
       try {
         await scannerRef.current.start(
@@ -44,5 +44,5 @@ export default function QrScanner({ onDecoded }) {
     }
   }, [])
 
-  return <div id={containerId.current} className="scanner-box" />
+  return <div id={containerId} className="scanner-box" />
 }
